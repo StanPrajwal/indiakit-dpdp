@@ -1,5 +1,6 @@
 import { DPDPError } from "./errors";
 import { addDays, addHours, addYears, toDate, type DateInput } from "./time";
+import type { RULES_COMMENCEMENT } from "./commencement";
 
 /** Clauses (a) to (i) of Section 7: processing allowed without consent ("certain legitimate uses"). */
 export type LegitimateUseClause = "7a" | "7b" | "7c" | "7d" | "7e" | "7f" | "7g" | "7h" | "7i";
@@ -44,12 +45,22 @@ export function definePurpose(def: PurposeDefinition): PurposeDefinition {
   return Object.freeze({ ...def, retention: Object.freeze({ ...r }) });
 }
 
-/** Hours of notice before erasure under the Third Schedule. */
+/** Rule 8(2): the principal must be told "at least forty-eight hours" before the period ends. */
 export const DEFAULT_ERASURE_NOTICE_HOURS = 48;
 
 /**
- * Classes of Data Fiduciary in the Third Schedule to the DPDP Rules, 2025, with the
- * user threshold and inactivity period. Verify against the notified Rules before relying on it.
+ * Rule 6(1)(e) and Rule 8(3): logs, traffic data and personal data processed must be kept for
+ * at least one year from processing (Rule 8(3) for the Seventh Schedule purposes), unless
+ * another law says otherwise. {@link erasureDueDate} does not apply this floor; check it
+ * before deleting logs.
+ */
+export const MINIMUM_LOG_RETENTION_YEARS = 1;
+
+/**
+ * Classes of Data Fiduciary in the Third Schedule to the DPDP Rules, 2025. The period is three
+ * years from the later of the principal's last approach to the fiduciary (for the purpose or to
+ * exercise rights) and the commencement of the Rules. It does not apply to data kept only so the
+ * user can reach their account or a virtual token usable for money, goods or services.
  */
 export const THIRD_SCHEDULE = Object.freeze({
   ecommerce: { label: "E-commerce entity", minRegisteredUsers: 2_00_00_000, inactivityYears: 3 },
@@ -68,6 +79,12 @@ export interface RetentionContext {
   collectedAt: DateInput;
   /** Last time the principal used the service or exercised a right. Default: `collectedAt`. */
   lastActivityAt?: DateInput;
+  /**
+   * For `inactivity` rules: the period never starts before this date. The Third Schedule counts
+   * from the commencement of the Rules when that is later than the last activity. Pass the
+   * commencement date your counsel advises (see {@link RULES_COMMENCEMENT}).
+   */
+  countFromNoEarlierThan?: DateInput;
   /** When consent for this purpose was withdrawn, if it was. */
   withdrawnAt?: DateInput;
 }
@@ -94,7 +111,12 @@ function scheduledErasure(rule: RetentionRule, ctx: RetentionContext): Date | nu
     case "inactivity": {
       const collected = toDate(ctx.collectedAt, "collectedAt");
       const last = ctx.lastActivityAt === undefined ? collected : toDate(ctx.lastActivityAt, "lastActivityAt");
-      return addYears(last > collected ? last : collected, rule.years);
+      let start = last > collected ? last : collected;
+      if (ctx.countFromNoEarlierThan !== undefined) {
+        const floor = toDate(ctx.countFromNoEarlierThan, "countFromNoEarlierThan");
+        if (floor > start) start = floor;
+      }
+      return addYears(start, rule.years);
     }
     case "until-withdrawn":
       return null;

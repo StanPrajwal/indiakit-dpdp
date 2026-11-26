@@ -34,8 +34,8 @@ const notice = buildNotice({
   version: "2026-01",
   fiduciary: { name: "Acme Retail Pvt Ltd" },
   purposes: [
-    { id: "delivery", description: "Deliver your orders", dataItems: ["name", "mobile", "address"] },
-    { id: "marketing", description: "Send you offers", dataItems: ["email"] },
+    { id: "delivery", description: "Deliver your orders", dataItems: ["name", "mobile", "address"], enables: "Home delivery" },
+    { id: "marketing", description: "Send you offers", dataItems: ["email"], enables: "Discount emails" },
   ],
   withdrawUrl: "https://acme.example/privacy/withdraw",
   rightsUrl: "https://acme.example/privacy/rights",
@@ -120,6 +120,22 @@ await store.put(prefs.toRecord()!);
 ```
 
 Nothing is pre-ticked except purposes you mark `required`.
+
+## Periods and thresholds used
+
+| Value | Where it comes from |
+|---|---|
+| Tell the Board and affected principals "without delay" | Rule 7(1), 7(2)(a) |
+| Detailed report to the Board within 72 hours, or longer if the Board allows on a written request | Rule 7(2)(b) |
+| Erase after 3 years of inactivity, counted from the later of last activity and commencement | Rule 8(1), Third Schedule |
+| Third Schedule classes: e-commerce and social media ≥ 2 crore users, online gaming ≥ 50 lakh users | Third Schedule |
+| Notify at least 48 hours before erasure | Rule 8(2) |
+| Keep logs and related data for at least 1 year | Rule 6(1)(e), Rule 8(3) |
+| Respond to grievances within at most 90 days | Rule 14(3) |
+| Child = under 18; parent verified via own records, voluntary details or a DigiLocker-style virtual token | Section 2(f), Rule 10 |
+| Rules in force: Board rules 14 Nov 2025, Consent Manager rule 14 Nov 2026, everything else 14 May 2027 | Rule 1 |
+
+These were checked against the Rules text (G.S.R. 846(E)) and MeitY's November 2025 explainer. Check them again against the Gazette before relying on them.
 
 ## License
 

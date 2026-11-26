@@ -24,6 +24,9 @@ import {
   requiresParentalConsent,
   responseDeadline,
   SCHEDULED_LANGUAGES,
+  RULES_COMMENCEMENT,
+  THIRD_SCHEDULE,
+  isRuleInForce,
   thirdScheduleRetention,
   transition,
   validateNotice,
@@ -38,8 +41,8 @@ const goodNotice: NoticeInput = {
   version: "2026-01",
   fiduciary: { name: "Acme Retail Pvt Ltd" },
   purposes: [
-    { id: "delivery", description: "Deliver your orders", dataItems: ["name", "mobile", "address"] },
-    { id: "marketing", description: "Send offers", dataItems: ["email"] },
+    { id: "delivery", description: "Deliver your orders", dataItems: ["name", "mobile", "address"], enables: "Home delivery" },
+    { id: "marketing", description: "Send offers", dataItems: ["email"], enables: "Discount emails" },
   ],
   withdrawUrl: "https://acme.example/privacy/withdraw",
   rightsUrl: "https://acme.example/privacy/rights",
@@ -69,10 +72,10 @@ describe("notice", () => {
       ...goodNotice,
       withdrawUrl: " ",
       language: "fr" as never,
-      purposes: [goodNotice.purposes[0]!, { id: "delivery", description: "x", dataItems: [] }],
+      purposes: [goodNotice.purposes[0]!, { id: "delivery", description: "x", dataItems: [], enables: "" }],
     });
     expect(issues.map((i) => i.code).sort()).toEqual(
-      ["DUPLICATE_PURPOSE_ID", "NO_WITHDRAW_METHOD", "PURPOSE_NO_DATA_ITEMS", "UNSUPPORTED_LANGUAGE"].sort(),
+      ["DUPLICATE_PURPOSE_ID", "NO_WITHDRAW_METHOD", "PURPOSE_NO_DATA_ITEMS", "PURPOSE_NO_ENABLES", "UNSUPPORTED_LANGUAGE"].sort(),
     );
     expect(issues.find((i) => i.code === "PURPOSE_NO_DATA_ITEMS")?.path).toBe("purposes.1.dataItems");
   });
@@ -168,6 +171,14 @@ describe("purpose and retention", () => {
     expect(erasureNoticeDate(rule, ctx)?.toISOString()).toBe("2028-06-08T06:30:00.000Z");
   });
 
+  it("Third Schedule period never starts before the commencement floor", () => {
+    const rule = thirdScheduleRetention("onlineGaming");
+    const ctx = { collectedAt: "2023-01-01T00:00:00Z", countFromNoEarlierThan: RULES_COMMENCEMENT.fiduciaryObligations };
+    expect(erasureDueDate(rule, ctx)?.toISOString()).toBe("2030-05-13T18:30:00.000Z");
+    expect(THIRD_SCHEDULE.onlineGaming.minRegisteredUsers).toBe(5_000_000);
+    expect(THIRD_SCHEDULE.ecommerce.minRegisteredUsers).toBe(20_000_000);
+  });
+
   it("withdrawal makes erasure due at once; until-withdrawn has no date while active", () => {
     const rule = { kind: "until-withdrawn" } as const;
     expect(erasureDueDate(rule, { collectedAt: T0 })).toBeNull();
@@ -237,6 +248,12 @@ describe("breach", () => {
     expect(d.boardDetailedReport.toISOString()).toBe("2026-03-13T17:30:00.000Z");
   });
 
+  it("uses a Board extension only when it is later than 72 hours", () => {
+    const report = createBreachReport({ detectedAt: T0, description: "x" });
+    expect(breachDeadlines(report, { boardExtensionUntil: "2026-01-10T00:00:00Z" }).boardDetailedReport.toISOString()).toBe("2026-01-10T00:00:00.000Z");
+    expect(breachDeadlines(report, { boardExtensionUntil: "2026-01-02T00:00:00Z" }).boardDetailedReport.toISOString()).toBe("2026-01-04T00:00:00.000Z");
+  });
+
   it("lists missing fields and drafts the principal notice", () => {
     const report = createBreachReport({
       detectedAt: T0,
@@ -244,11 +261,32 @@ describe("breach", () => {
       dataTypes: ["name", "mobile"],
       mitigation: "Access revoked",
     });
-    expect(missingReportFields(report)).toEqual(["affectedCount", "occurredAt", "likelyConsequences", "principalSafetySteps"]);
+    expect(missingReportFields(report)).toEqual([
+      "affectedCount",
+      "occurredAt",
+      "location",
+      "likelyConsequences",
+      "principalSafetySteps",
+      "circumstances",
+      "causeFindings",
+      "preventiveMeasures",
+      "principalsIntimatedAt",
+    ]);
     const text = principalIntimationText(report, { fiduciaryName: "Acme", contact: "dpo@acme.example" });
     expect(text).toContain("Data involved: name, mobile");
     expect(text).toContain("IST");
     expect(() => createBreachReport({ detectedAt: T0, description: "x", affectedCount: -1 })).toThrow();
+  });
+});
+
+describe("commencement", () => {
+  it("phases the Rules in from publication, one year and eighteen months (IST)", () => {
+    expect(isRuleInForce(18, "2025-11-14T00:00:00+05:30")).toBe(true);
+    expect(isRuleInForce(4, "2026-11-13T23:59:59+05:30")).toBe(false);
+    expect(isRuleInForce(4, "2026-11-14T00:00:00+05:30")).toBe(true);
+    expect(isRuleInForce(7, "2026-11-26T00:00:00+05:30")).toBe(false);
+    expect(isRuleInForce(7, "2027-05-14T00:00:00+05:30")).toBe(true);
+    expect(() => isRuleInForce(24)).toThrow(RangeError);
   });
 });
 

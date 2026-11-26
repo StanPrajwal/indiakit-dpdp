@@ -36,8 +36,10 @@ export interface RightsRequest {
 }
 
 /**
- * Upper limit for responding, in days. The DPDP Rules, 2025 cap grievance responses at
- * 90 days; fiduciaries publish their own (often shorter) periods for other requests.
+ * Upper limit for responding, in days. Rule 14(3) of the DPDP Rules, 2025 requires a response
+ * "within a reasonable period not exceeding ninety days", and the fiduciary must publish its
+ * own period. MeitY's explainer applies the same 90-day cap to access, correction, updating
+ * and erasure requests. Pass a shorter period if you publish one.
  */
 export const DEFAULT_RESPONSE_DAYS = 90;
 

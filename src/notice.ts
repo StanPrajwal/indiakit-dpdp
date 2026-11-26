@@ -46,8 +46,8 @@ export interface NoticePurpose {
   description: string;
   /** Itemised personal data collected for this purpose, e.g. `["name", "mobile", "address"]`. */
   dataItems: readonly string[];
-  /** Goods or services this processing makes possible (Rule 3). Optional. */
-  enables?: string;
+  /** The goods or services provided, or uses enabled, by this processing (Rule 3(b)(ii)). */
+  enables: string;
 }
 
 export interface NoticeInput {
@@ -80,6 +80,7 @@ export type NoticeIssueCode =
   | "PURPOSE_NO_ID"
   | "PURPOSE_NO_DESCRIPTION"
   | "PURPOSE_NO_DATA_ITEMS"
+  | "PURPOSE_NO_ENABLES"
   | "NO_WITHDRAW_METHOD"
   | "NO_RIGHTS_METHOD"
   | "NO_GRIEVANCE_CONTACT"
@@ -98,7 +99,9 @@ export const DEFAULT_BOARD_COMPLAINT_INFO =
 const blank = (s: unknown) => typeof s !== "string" || s.trim() === "";
 
 /**
- * Checks a notice against the items Section 5 and Rule 3 ask for. Returns an empty
+ * Checks a notice against the items Section 5 and Rule 3 ask for: itemised personal data, the
+ * specified purpose and what it enables, and how to withdraw consent, exercise rights and
+ * complain to the Board. Returns an empty
  * array when nothing is missing. It checks structure only, not whether the wording
  * is clear and plain.
  */
@@ -120,6 +123,9 @@ export function validateNotice(input: NoticeInput): NoticeIssue[] {
       if (blank(p.description)) add("PURPOSE_NO_DESCRIPTION", `purposes.${i}.description`, "Describe the purpose.");
       if (!p.dataItems || p.dataItems.filter((d) => !blank(d)).length === 0) {
         add("PURPOSE_NO_DATA_ITEMS", `purposes.${i}.dataItems`, "Itemise the personal data used for this purpose.");
+      }
+      if (blank(p.enables)) {
+        add("PURPOSE_NO_ENABLES", `purposes.${i}.enables`, "Describe the goods, services or uses this processing enables.");
       }
     });
   }

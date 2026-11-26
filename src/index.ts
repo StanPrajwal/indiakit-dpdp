@@ -1,5 +1,6 @@
 export { DPDPError, type DPDPErrorCode } from "./errors";
 export { toDate, addDays, addHours, addYears, type DateInput } from "./time";
+export { RULES_COMMENCEMENT, isRuleInForce, type RulesPhase } from "./commencement";
 export {
   SCHEDULED_LANGUAGES,
   DEFAULT_BOARD_COMPLAINT_INFO,
@@ -37,6 +38,7 @@ export {
   thirdScheduleRetention,
   THIRD_SCHEDULE,
   DEFAULT_ERASURE_NOTICE_HOURS,
+  MINIMUM_LOG_RETENTION_YEARS,
   type LegitimateUseClause,
   type RetentionRule,
   type PurposeDefinition,
