@@ -135,7 +135,7 @@ Nothing is pre-ticked except purposes you mark `required`.
 | Child = under 18; parent verified via own records, voluntary details or a DigiLocker-style virtual token | Section 2(f), Rule 10 |
 | Rules in force: Board rules 14 Nov 2025, Consent Manager rule 14 Nov 2026, everything else 14 May 2027 | Rule 1 |
 
-These were checked against the Rules text (G.S.R. 846(E)) and MeitY's November 2025 explainer. Check them again against the Gazette before relying on them.
+These were checked against a published reproduction of the Rules text (G.S.R. 846(E)) and the Government of India's November 2025 explainer on PIB, not against the Gazette copy itself. Check them against the Gazette before relying on them.
 
 ## License
 
