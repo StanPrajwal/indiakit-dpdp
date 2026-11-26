@@ -1,0 +1,100 @@
+{
+  "name": "indiakit-dpdp",
+  "version": "0.1.0",
+  "description": "Building blocks for India's Digital Personal Data Protection (DPDP) Act, 2023: privacy notices, purpose-level consent records with tamper-evident receipts, retention and erasure dates, data principal rights requests, children's consent, breach reports and PII field classification.",
+  "keywords": [
+    "india",
+    "dpdp",
+    "dpdpa",
+    "privacy",
+    "consent",
+    "consent-management",
+    "data-protection",
+    "gdpr",
+    "pii",
+    "retention",
+    "erasure",
+    "dsr",
+    "breach-notification",
+    "compliance",
+    "react",
+    "hooks",
+    "headless"
+  ],
+  "license": "MIT",
+  "author": "Prajwal A",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/StanPrajwal/indiakit-dpdp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/StanPrajwal/indiakit-dpdp/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./react": {
+      "import": {
+        "types": "./dist/react/index.d.ts",
+        "default": "./dist/react/index.js"
+      },
+      "require": {
+        "types": "./dist/react/index.d.cts",
+        "default": "./dist/react/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "indiakit-js": "^0.3.0"
+  },
+  "peerDependencies": {
+    "react": ">=17"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "jsdom": "^31.0.1",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "tsup": "^9.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^5.1.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
