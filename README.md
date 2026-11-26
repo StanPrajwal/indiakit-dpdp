@@ -137,7 +137,7 @@ Nothing is pre-ticked except purposes you mark `required`.
 
 | Children's data: no tracking, behavioural monitoring or targeted ads; guardian consent also for persons with a disability who have a lawful guardian | Section 9(1), 9(3) |
 
-Values from the Act (Sections 2(f), 5–9, 11–14) were checked against the Gazette copy of the DPDP Act, 2023 (No. 22 of 2023, 11 August 2023). Values from the Rules were checked against a published reproduction of G.S.R. 846(E) and the Government of India's November 2025 explainer on PIB, not the Gazette copy of the Rules. Check those against the Gazette before relying on them.
+The one-year and eighteen-month phasing was checked against the Gazette copy of G.S.R. 843(E), which phases the Act's sections the same way. That issue is dated 13 November 2025 but was e-published on 14 November, the date used here. Values from the Act (Sections 2(f), 5–9, 11–14) were checked against the Gazette copy of the DPDP Act, 2023 (No. 22 of 2023, 11 August 2023). Values from the Rules were checked against a published reproduction of G.S.R. 846(E) and the Government of India's November 2025 explainer on PIB, not the Gazette copy of the Rules. Check those against the Gazette before relying on them.
 
 ## License
 

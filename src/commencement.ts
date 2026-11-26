@@ -1,11 +1,19 @@
 import { toDate, type DateInput } from "./time";
 
 /**
- * When the DPDP Rules, 2025 take effect (Rule 1), with the Rules published in the Gazette on
- * 14 November 2025. Dates are midnight IST.
+ * When the DPDP Rules, 2025 take effect (Rule 1). Dates are midnight IST.
  * - Rules 1, 2 and 17–21 (the Board): on publication.
  * - Rule 4 (Consent Managers): one year after publication.
  * - Rules 3, 5–16, 22 and 23 (notices, security, breaches, retention, children, rights and the rest): eighteen months after publication.
+ *
+ * The Act is phased the same way by G.S.R. 843(E): Sections 1(2), 2, 18–26, 35, 38–43 and 44(1), (3)
+ * on publication; Sections 6(9) and 27(1)(d) (Consent Managers) after one year; Sections 3–5,
+ * 6(1)–(8) and (10), 7–17, the rest of 27, 28–34, 36, 37 and 44(2) after eighteen months.
+ *
+ * Publication date: the Gazette issue (Extraordinary No. 757) is dated 13 November 2025, but its
+ * e-Gazette id (CG-DL-E-14112025) and digital signature are from 14 November 2025, and MeitY
+ * gives 14 November as the notification date. These constants use 14 November. If counsel reads
+ * "date of publication" as 13 November, every date moves one day earlier.
  */
 export const RULES_COMMENCEMENT = Object.freeze({
   published: "2025-11-13T18:30:00.000Z",
