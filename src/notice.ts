@@ -59,7 +59,10 @@ export interface NoticeInput {
   withdrawUrl: string;
   /** Link or method to exercise rights under Sections 11–14. */
   rightsUrl: string;
-  /** Grievance officer or Data Protection Officer contact (Section 8(10)). */
+  /**
+   * Contact of the Data Protection Officer or other person authorised to respond to the
+   * principal (Section 6(3), 8(9)), who also handles grievances (Section 8(10)).
+   */
   grievanceContact: string;
   /** Default `"en"`. */
   language?: NoticeLanguage;

@@ -22,6 +22,8 @@ import {
   missingReportFields,
   principalIntimationText,
   requiresParentalConsent,
+  requiresGuardianConsent,
+  isAllowedForChildren,
   responseDeadline,
   SCHEDULED_LANGUAGES,
   RULES_COMMENCEMENT,
@@ -227,6 +229,15 @@ describe("children", () => {
     // 26 Nov 2026 00:30 IST (still 25 Nov in UTC): 18
     expect(ageOn(dob, "2026-11-25T19:00:00Z")).toBe(18);
     expect(requiresParentalConsent(dob, "2026-11-25T19:00:00Z")).toBe(false);
+  });
+
+  it("guardian consent covers children and persons with a lawful guardian; tracking is barred for children", () => {
+    expect(requiresGuardianConsent({ hasLawfulGuardian: true })).toBe(true);
+    expect(requiresGuardianConsent({ dateOfBirth: "1990-01-01" }, T0)).toBe(false);
+    expect(requiresGuardianConsent({ dateOfBirth: "2015-01-01" }, T0)).toBe(true);
+    expect(requiresGuardianConsent({})).toBe(false);
+    expect(isAllowedForChildren({ tracksOrTargets: true })).toBe(false);
+    expect(isAllowedForChildren({})).toBe(true);
   });
 
   it("rejects invalid and future birth dates", () => {

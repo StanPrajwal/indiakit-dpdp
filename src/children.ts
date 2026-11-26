@@ -16,9 +16,22 @@ export function ageOn(dateOfBirth: DateInput, at: DateInput = new Date()): numbe
   return age;
 }
 
-/** True if processing this person's data needs verifiable consent from a parent or lawful guardian (Section 9(1)). */
+/** True if the person is a child, so verifiable consent from a parent or lawful guardian is needed (Section 9(1)). */
 export function requiresParentalConsent(dateOfBirth: DateInput, at: DateInput = new Date()): boolean {
   return ageOn(dateOfBirth, at) < AGE_OF_MAJORITY;
+}
+
+/**
+ * Section 9(1) covers two groups: children, and persons with a disability who have a lawful
+ * guardian. Returns true if either applies. Pass `hasLawfulGuardian` for the second; omit
+ * `dateOfBirth` if it is unknown.
+ */
+export function requiresGuardianConsent(
+  person: { dateOfBirth?: DateInput; hasLawfulGuardian?: boolean },
+  at: DateInput = new Date(),
+): boolean {
+  if (person.hasLawfulGuardian) return true;
+  return person.dateOfBirth !== undefined && requiresParentalConsent(person.dateOfBirth, at);
 }
 
 /**

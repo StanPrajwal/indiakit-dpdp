@@ -33,6 +33,7 @@ export {
 export { canonicalJSON, createReceipt, verifyReceiptChain, type ConsentReceipt, type ReceiptChainResult } from "./receipt";
 export {
   definePurpose,
+  isAllowedForChildren,
   erasureDueDate,
   erasureNoticeDate,
   thirdScheduleRetention,
@@ -62,6 +63,7 @@ export {
   AGE_OF_MAJORITY,
   ageOn,
   requiresParentalConsent,
+  requiresGuardianConsent,
   createParentalConsent,
   type GuardianVerification,
   type ParentalConsent,

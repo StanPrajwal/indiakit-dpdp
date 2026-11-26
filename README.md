@@ -135,7 +135,9 @@ Nothing is pre-ticked except purposes you mark `required`.
 | Child = under 18; parent verified via own records, voluntary details or a DigiLocker-style virtual token | Section 2(f), Rule 10 |
 | Rules in force: Board rules 14 Nov 2025, Consent Manager rule 14 Nov 2026, everything else 14 May 2027 | Rule 1 |
 
-These were checked against a published reproduction of the Rules text (G.S.R. 846(E)) and the Government of India's November 2025 explainer on PIB, not against the Gazette copy itself. Check them against the Gazette before relying on them.
+| Children's data: no tracking, behavioural monitoring or targeted ads; guardian consent also for persons with a disability who have a lawful guardian | Section 9(1), 9(3) |
+
+Values from the Act (Sections 2(f), 5–9, 11–14) were checked against the Gazette copy of the DPDP Act, 2023 (No. 22 of 2023, 11 August 2023). Values from the Rules were checked against a published reproduction of G.S.R. 846(E) and the Government of India's November 2025 explainer on PIB, not the Gazette copy of the Rules. Check those against the Gazette before relying on them.
 
 ## License
 

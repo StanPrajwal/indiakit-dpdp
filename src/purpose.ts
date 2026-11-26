@@ -26,6 +26,19 @@ export interface PurposeDefinition {
   /** Required when `basis` is `"legitimate-use"`. */
   legitimateUse?: LegitimateUseClause;
   retention: RetentionRule;
+  /**
+   * True if the purpose involves tracking, behavioural monitoring or targeted advertising.
+   * Section 9(3) bars these for children unless an exemption under Section 9(4) or 9(5) applies.
+   */
+  tracksOrTargets?: boolean;
+}
+
+/**
+ * False for purposes Section 9(3) bars for children (tracking, behavioural monitoring,
+ * targeted advertising). Exemptions under Section 9(4) and 9(5) are not modelled.
+ */
+export function isAllowedForChildren(purpose: Pick<PurposeDefinition, "tracksOrTargets">): boolean {
+  return !purpose.tracksOrTargets;
 }
 
 /** Validates a purpose definition and returns a frozen copy. */
@@ -77,7 +90,11 @@ export function thirdScheduleRetention(cls: ThirdScheduleClass): RetentionRule {
 
 export interface RetentionContext {
   collectedAt: DateInput;
-  /** Last time the principal used the service or exercised a right. Default: `collectedAt`. */
+  /**
+   * Last time the principal approached you for the specified purpose or exercised a right
+   * (Section 8(8)). Only contact the principal initiated counts, in person or electronically or
+   * physically (Section 8(11)); your own emails or notifications do not. Default: `collectedAt`.
+   */
   lastActivityAt?: DateInput;
   /**
    * For `inactivity` rules: the period never starts before this date. The Third Schedule counts
